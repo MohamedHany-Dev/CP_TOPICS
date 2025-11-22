@@ -1,0 +1,113 @@
+/* ______ Defines _____ */
+#include <bits/stdc++.h>
+
+using namespace std;
+int const N = 5e5 + 5, SQRT = 1e6 + 10, mod = 1e9 + 7, oo = 1e9 + 10;
+#define Saytara ios_base::sync_with_stdio(0);cin.tie(0);cout.tie(0);
+double pi = 3.141592653590;
+typedef long long ll;
+typedef unsigned long long ull;
+ll MOD = 1e18 + 5;
+typedef long double ld;
+#define yes cout<<"YES\n";return;
+#define no cout<<"NO\n";return;
+#define endll '\n'
+#define INF 1e18
+#define PI 3.1415926535
+#define L00 0x3f3f3f3f3f3f3f3f
+#define I00 0x3f3f3f3f
+#define NL00 -0x3f3f3f3f3f3f3f3f
+
+void file() {
+#ifndef ONLINE_JUDGE
+    freopen("input.txt", "r", stdin);
+    freopen("output.txt", "w", stdout);
+#endif
+}
+
+bool sortBySecDesc(const pair<ll, ll> &a, const pair<ll, ll> &b) {
+    return a.second < b.second;
+}
+
+bool cmp(pair<ll, ll> a, pair<ll, ll> b) {
+    if (a.first < b.first)
+        return true;
+    if (a.first == b.first) {
+        if (a.second > b.second) {
+            return true;
+        }
+    }
+    return false;
+}
+
+bool cmp(ll a, ll b) {
+    if (abs(a) == abs(b)) {
+        return a < b;
+    } else return abs(a) < abs(b);
+}
+
+map<int, int> mpSegmentNumbers{{0, 6},
+                               {1, 2},
+                               {2, 5},
+                               {3, 5},
+                               {4, 4},
+                               {5, 5},
+                               {6, 6},
+                               {7, 3},
+                               {8, 7},
+                               {9, 6}};
+// DOWN, UP, Right, LEFT
+int di[] = {1, -1, 0, 0},
+        dj[] = {0, 0, 1, -1},
+        dir[] = {0, 1, 2, 3};
+//------------start solve-------------------
+char arr[] = {'-', '.'};
+int cnt = 1, c = 0;
+
+void rec(string s, int n) {
+    if (c == n - 1) return;
+    if (s.size() == 10) {
+        c++;
+        cout << s << "\n";
+        return;
+    }
+    for (int i = 0; i <= 1; i++) {
+        rec(s + arr[i], n);
+    }
+}
+
+char opp(char ch) {
+    return (ch ^ '.' ^ '-');
+}
+
+const string CHARS = ".-";
+
+void solve() {
+    int n;
+    cin >> n;
+    string s, t;
+    cin >> s;
+    cout << "Case #" << cnt << ":\n";
+
+    for (int i = 0; i < n - 1; i++) {
+        string str(1, opp(s[0]));
+
+        for (int bit = 0; bit < 9; bit++)
+            str += CHARS[i >> bit & 1];
+        cout << str << "\n";
+    }
+    cnt++;
+}
+
+int main() {
+    file();
+    Saytara
+    /** ______ IF YOU HAVE ANY BUG IN YOUR CODE,JUST ERASE IT _____ goooddd **/
+    cout << fixed << setprecision(15);
+    int tt = 1;
+    cin >> tt;
+    while (tt--) {
+        solve();
+    }
+    return 0;
+}

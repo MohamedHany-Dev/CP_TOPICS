@@ -1,0 +1,156 @@
+//this code made two different operations on segment and must be associative
+// like: (+, min) , (+, max) , (*, sum), (|, &) , (+, +)
+
+/* ______ Defines _____ */
+#pragma GCC optimize("O3")
+#pragma GCC optimize("unroll-loops")
+
+#include <ext/pb_ds/assoc_container.hpp>
+#include <ext/pb_ds/tree_policy.hpp>
+
+using namespace __gnu_pbds;
+using namespace std;
+
+template<class T> using ordered_set = tree<T, null_type, less<T>, rb_tree_tag, tree_order_statistics_node_update>;
+template<class T> using ordered_multiset = tree<T, null_type, less_equal<T>, rb_tree_tag, tree_order_statistics_node_update>;
+
+#include <bits/stdc++.h>
+
+typedef long long ll;
+typedef long double ld;
+typedef unsigned long long ull;
+typedef long double ld;
+#define F first
+#define S second
+#define el '\n'
+#define PI 3.141592653590
+#define I00 0x3f3f3f3f
+#define L00 0x3f3f3f3f3f3f3f3f
+#define NL00 -0x3f3f3f3f3f3f3f3f
+#define yes cout<<"YES\n";return;
+#define no cout<<"NO\n";return;
+#define all(a)  a.begin(), a.end()
+#define popcount __builtin_popcount
+#define popcountll __builtin_popcountll
+#define Num_of_Digits(n) ((int)log10(n)+1)
+#define Lion_Heart ios_base::sync_with_stdio(0);cin.tie(0);cout.tie(0);
+
+void file() {
+#ifndef ONLINE_JUDGE
+    freopen("input.txt", "r", stdin);
+    freopen("output.txt", "w", stdout);
+#endif
+}
+
+int const N = 2e5 + 5, M = 2 * N + 9, SQRT = 1e6 + 10, mod = 1e9 + 7, oo = 1e9 + 10;
+
+//------------start solve-------------------
+struct segtree {
+    int size;
+    vector<ll> operations, values;
+    ll NEUTRAL_ELEMENT = 0;
+
+    ll modify_op(ll a, ll b) {
+        return (a * b) % mod;
+    }
+
+    ll calc_op(ll a, ll b) {
+        return (a + b) % mod;
+    }
+
+    void apply_mod_op(ll &a, ll b) {
+        a = modify_op(a, b);
+    }
+
+    void init(int n) {
+        size = 1;
+        while (size < n) size *= 2;
+        operations.assign(2 * size, 1LL);
+        values.assign(2 * size, 0LL);
+    }
+
+    void build(vector<int> &a, int x, int lx, int rx) {
+        if (rx - lx == 1) {
+            if (lx < (int) a.size()) {
+                values[x] = a[lx];
+            }
+            return;
+        }
+        int m = (lx + rx) >> 1;
+        build(a, 2 * x + 1, lx, m);
+        build(a, 2 * x + 2, m, rx);
+        values[x] = calc_op(values[2 * x + 1], values[2 * x + 2]);
+    }
+
+    void build(vector<int> &a) {
+        build(a, 0, 0, size);
+    }
+
+    void modify(int l, int r, int v, int x, int lx, int rx) {
+        if (lx >= r || l >= rx) return;
+        if (lx >= l && rx <= r) {
+            apply_mod_op(operations[x], v);
+            apply_mod_op(values[x], v);
+            return;
+        }
+        int m = (lx + rx) >> 1;
+        modify(l, r, v, 2 * x + 1, lx, m);
+        modify(l, r, v, 2 * x + 2, m, rx);
+        values[x] = calc_op(values[2 * x + 1], values[2 * x + 2]);
+        apply_mod_op(values[x], operations[x]);
+    }
+
+    void modify(int l, int r, int v) {
+        modify(l, r, v, 0, 0, size);
+    }
+
+    ll calc(int l, int r, int x, int lx, int rx) {
+        if (lx >= r || l >= rx) return NEUTRAL_ELEMENT;
+        if (lx >= l && rx <= r) return values[x];
+        int m = (lx + rx) >> 1;
+        auto s1 = calc(l, r, 2 * x + 1, lx, m);
+        auto s2 = calc(l, r, 2 * x + 2, m, rx);
+        auto res = calc_op(s1, s2);
+        apply_mod_op(res, operations[x]);
+        return res;
+    }
+
+    ll calc(int l, int r) {
+        return calc(l, r, 0, 0, size);
+    }
+};
+
+void solve() {
+    int n, m;
+    cin >> n >> m;
+    segtree seg;
+    seg.init(n);
+    vector<int> a(n, 1);
+    seg.build(a);
+    while (m--) {
+        int op, l, r, v;
+        cin >> op >> l >> r;
+        if (op == 1) {
+            cin >> v;
+            seg.modify(l, r, v);
+        } else {
+            cout << seg.calc(l, r) << el;
+        }
+    }
+}
+
+int main() {
+    file();
+    Lion_Heart
+    cout << fixed << setprecision(15);
+    int tt = 1;
+//    cin >> tt;
+    for (int i = 0; i < tt; ++i) {
+        solve();
+    }
+    return 0;
+}
+/**
+ you can ^_^ (•‿•)
+( إن الله وملائكته يصلون على النبي يا أيها الذين آمنوا صلوا عليه وسلموا تسليما )
+**/

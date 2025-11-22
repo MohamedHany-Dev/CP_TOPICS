@@ -1,0 +1,121 @@
+###################################################################################
+Note : another sequence to include R:
+#####################################
+int rec(int L, int R) {
+
+    if (L == R) return 1;
+    if (L > R) return 0;
+
+    int &ret = dp[L][R];
+    if (~ret)
+        return ret;
+
+    ret = rec(L + 1, R) + 1; // try to delete every char
+    for (int k = L; k <= R; ++k) {
+        if (s[L] == s[k]) {
+            ret = min(ret, rec(L + 1, k - 1) + rec(k, R));
+        }
+    }
+    return ret;
+}
+###################################################################################
+
+problem: https://atcoder.jp/contests/dp/tasks/dp_n?lang=en
+
+/* ______ Defines _____ */
+#pragma GCC optimize("O3")
+#pragma GCC optimize("unroll-loops")
+
+#include <ext/pb_ds/assoc_container.hpp>
+#include <ext/pb_ds/tree_policy.hpp>
+
+using namespace __gnu_pbds;
+using namespace std;
+
+template<class T> using ordered_set = tree<T, null_type, less<T>, rb_tree_tag, tree_order_statistics_node_update>;
+template<class T> using ordered_multiset = tree<T, null_type, less_equal<T>, rb_tree_tag, tree_order_statistics_node_update>;
+
+#include <bits/stdc++.h>
+
+typedef long long ll;
+typedef long double ld;
+typedef unsigned long long ull;
+typedef long double ld;
+#define F first
+#define S second
+#define el '\n'
+#define PI 3.141592653590
+#define I00 0x3f3f3f3f
+#define L00 0x3f3f3f3f3f3f3f3f
+#define NL00 -0x3f3f3f3f3f3f3f3f
+#define yes cout<<"YES\n";return;
+#define no cout<<"NO\n";return;
+#define all(a)  a.begin(), a.end()
+#define popcount __builtin_popcount
+#define popcountll __builtin_popcountll
+#define Num_of_Digits(n) ((int)log10(n)+1)
+#define Lion_Heart ios_base::sync_with_stdio(0);cin.tie(0);cout.tie(0);
+
+void file() {
+#ifndef ONLINE_JUDGE
+    freopen("input.txt", "r", stdin);
+    freopen("output.txt", "w", stdout);
+#endif
+}
+
+int const N = 400 + 5, M = 2 * N + 9, SQRT = 1e6 + 10, mod = 1e9 + 7, oo = 1e9 + 10;
+
+//------------start solve-------------------
+int n;
+vector<int> v;
+vector<ll> pref;
+ll dp[N][N];
+
+///Time Complexity : n^3 ==> L * R * K
+ll rec(int l, int r) {
+
+    if (l >= r)
+        return 0;
+
+    ll &ret = dp[l][r];
+    if (~ret)
+        return ret;
+
+    ll ans = 1e18;
+    for (int k = l; k < r; ++k) { ///take care we can't include R because we can't merge R with right most because it's empty
+        ans = min(ans, rec(l, k) + rec(k + 1, r));
+    }
+
+    ret = ans + pref[r + 1] - pref[l];
+    return ret;
+}
+
+void solve() {
+    cin >> n;
+
+    v.resize(n);
+    pref.resize(n + 1, 0);
+    memset(dp, -1, sizeof dp);
+
+    for (int i = 0; i < n; ++i) {
+        cin >> v[i];
+        pref[i + 1] = pref[i] + v[i];
+    }
+    cout << rec(0, n - 1) << el;
+}
+
+int main() {
+    file();
+    Lion_Heart
+    cout << fixed << setprecision(15);
+    int tt = 1;
+//    cin >> tt;
+    for (int i = 0; i < tt; ++i) {
+        solve();
+    }
+    return 0;
+}
+/**
+ you can ^_^ (•‿•)
+( إن الله وملائكته يصلون على النبي يا أيها الذين آمنوا صلوا عليه وسلموا تسليما )
+**/

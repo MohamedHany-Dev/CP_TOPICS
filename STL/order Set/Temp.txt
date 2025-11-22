@@ -1,0 +1,15 @@
+void solve() {
+    int n;
+    cin >> n;
+    ordered_multiset<int> os;
+    ll inversions = 0;
+    for (int i = 0; i < n; ++i) {
+        int x;
+        cin >> x;
+        int small = os.order_of_key(x); // how many less than x
+        int big = size(os) - os.order_of_key(x + 1); // how many greater than x
+        inversions += min(small, big); // means put left or right
+        os.insert(x);
+    }
+    cout << inversions << el;
+}

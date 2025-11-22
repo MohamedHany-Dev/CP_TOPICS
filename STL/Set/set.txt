@@ -1,0 +1,41 @@
+//////
+set ===> Read_only not access it
+//////
+set<int> s{2,4,1,3,3,3,3};
+-----------------------
+++++it;   
+-----------------------
+s.lower_bound();
+-----------------------
+s.upper_bound();
+-----------------------
+*it.first ==>value
+it.second ==>bool
+-----------------------
+s.swap(s);
+-----------------------
+s.clear();
+--------return bool if num founded();--------- 
+s.count(20);
+s.find();
+----------return equal number and after number-------------
+auto it =s.equal_Range();
+-----------------------
+s.erase(50);
+-----------------------
+s.erase(50,s.end());
+-----------------------
+s.empty();
+-----------------------
+s.size();
+-----------------------
+s.max_size();
+-----------------------
+set<int> s;
+s.count(10).===> return 1 or 0;
+
+multiset<int> s;
+s.count(5).===> return how many frequency of num 5?
+------------------------
+emplace(654,"ali");
+emplace_hint(it,654,"ali");this is faster than anything because itreator

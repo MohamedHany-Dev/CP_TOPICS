@@ -1,0 +1,38 @@
+##Problem: https://codeforces.com/contest/1036/problem/C
+
+
+
+string s;
+ll dp[20][4][2];
+
+ll rec(int i, int rem, bool tight) {
+
+    if (rem < 0) return 0;
+    if (i == size(s)) return 1;
+
+    ll &ret = dp[i][rem][tight];
+    if (~ret)
+        return ret;
+
+    ret = 0;
+    int lst = tight ? s[i] - '0' : 9;
+    for (int j = 0; j <= lst; ++j) {
+        ret += rec(i + 1, rem - (j > 0), tight && (j == lst));
+    }
+
+    return ret;
+}
+
+void solve() {
+    ll l, r;
+    cin >> l >> r;
+    memset(dp, -1, sizeof dp);
+    s = to_string(r);
+    ll res = rec(0, 3, 1);
+
+    memset(dp, -1, sizeof dp);
+    s = to_string(l - 1);
+    res -= rec(0, 3, 1);
+
+    cout << res << el;
+}

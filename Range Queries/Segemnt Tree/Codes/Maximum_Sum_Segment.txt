@@ -1,0 +1,161 @@
+/* ______ Defines _____ */
+#pragma GCC optimize("O3")
+#pragma GCC optimize("unroll-loops")
+
+#include <ext/pb_ds/assoc_container.hpp>
+#include <ext/pb_ds/tree_policy.hpp>
+
+using namespace __gnu_pbds;
+using namespace std;
+
+template<class T> using ordered_set = tree<T, null_type, less<T>, rb_tree_tag, tree_order_statistics_node_update>;
+template<class T> using ordered_multiset = tree<T, null_type, less_equal<T>, rb_tree_tag, tree_order_statistics_node_update>;
+
+#include <bits/stdc++.h>
+
+typedef long long ll;
+typedef long double ld;
+typedef unsigned long long ull;
+typedef long double ld;
+#define F first
+#define S second
+#define el '\n'
+#define PI 3.141592653590
+#define I00 0x3f3f3f3f
+#define L00 0x3f3f3f3f3f3f3f3f
+#define NL00 -0x3f3f3f3f3f3f3f3f
+#define yes cout<<"YES\n";return;
+#define no cout<<"NO\n";return;
+#define all(a)  a.begin(), a.end()
+#define popcount __builtin_popcount
+#define popcountll __builtin_popcountll
+#define Num_of_Digits(n) ((int)log10(n)+1)
+#define Lion_Heart ios_base::sync_with_stdio(0);cin.tie(0);cout.tie(0);
+
+void file() {
+#ifndef ONLINE_JUDGE
+    freopen("input.txt", "r", stdin);
+    freopen("output.txt", "w", stdout);
+#endif
+}
+
+int const N = 2e5 + 5, M = 2 * N + 9, SQRT = 1e6 + 10, mod = 1e9 + 7, oo = 1e9 + 10;
+
+//------------start solve-------------------
+struct item {
+    ll seg, pref, suff, sum;
+};
+
+struct segtree {
+    int size;
+    vector<item> values;
+    item NEUTRAL_ELEMENT = {0, 0, 0, 0};
+
+    item merge(item a, item b) {
+        return {
+                max({a.seg, b.seg, a.suff + b.pref}),
+                max(a.pref, a.sum + b.pref),
+                max(b.suff, b.sum + a.suff),
+                a.sum + b.sum
+        };
+    }
+
+    item single(int v) {
+        if (v > 0) {
+            return {v, v, v, v};
+        } else {
+            return {0, 0, 0, v};
+        }
+    }
+
+    void init(int n) {
+        size = 1;
+        while (size < n) size *= 2;
+        values.resize(2 * size);
+    }
+
+    void build(vector<int> &a, int x, int lx, int rx) {
+        if (rx - lx == 1) {
+            if (lx < (int) a.size()) {
+                values[x] = single(a[lx]);
+            }
+            return;
+        }
+        int m = (lx + rx) >> 1;
+        build(a, 2 * x + 1, lx, m);
+        build(a, 2 * x + 2, m, rx);
+        values[x] = merge(values[2 * x + 1], values[2 * x + 2]);
+    }
+
+    void build(vector<int> &a) {
+        build(a, 0, 0, size);
+    }
+
+    void set(int i, int v, int x, int lx, int rx) {
+        if (rx - lx == 1) { //bottom tree
+            values[x] = single(v);
+            return;
+        }
+        int m = (lx + rx) >> 1;
+        if (i < m) {
+            set(i, v, 2 * x + 1, lx, m);
+        } else {
+            set(i, v, 2 * x + 2, m, rx);
+        }
+        values[x] = merge(values[2 * x + 1], values[2 * x + 2]);
+    }
+
+    void set(int i, int v) {
+        set(i, v, 0, 0, size);
+    }
+
+    item calc(int l, int r, int x, int lx, int rx) {
+        if (lx >= r || l >= rx) return NEUTRAL_ELEMENT; // don't intersect
+        if (lx >= l && rx <= r) return values[x]; // inside completly
+        // part intersect and part don't intersect
+        //so need to go deeper
+        int m = (lx + rx) >> 1;
+        item s1 = calc(l, r, 2 * x + 1, lx, m);
+        item s2 = calc(l, r, 2 * x + 2, m, rx);
+        return merge(s1, s2);
+    }
+
+    item calc(int l, int r) {
+        return calc(l, r, 0, 0, size);
+    }
+};
+
+void solve() {
+    int n, m;
+    cin >> n >> m;
+    segtree sg;
+    sg.init(n);
+    vector<int> a(n);
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+    sg.build(a);
+    cout << sg.calc(0, n).seg << el;
+    while (m--) {
+        int i, v;
+        cin >> i >> v;
+        sg.set(i, v);
+        cout << sg.calc(0, n).seg << el;
+    }
+}
+
+int main() {
+    file();
+    Lion_Heart
+    cout << fixed << setprecision(15);
+    int tt = 1;
+//    cin >> tt;
+    for (int i = 0; i < tt; ++i) {
+        solve();
+    }
+    return 0;
+}
+/**
+ you can ^_^ (•‿•)
+( إن الله وملائكته يصلون على النبي يا أيها الذين آمنوا صلوا عليه وسلموا تسليما )
+**/

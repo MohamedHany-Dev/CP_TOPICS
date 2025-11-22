@@ -1,0 +1,101 @@
+void solve() {
+    // -::search for equal if x in vector:
+    bool flag = false;
+    int l = -1, r = n;
+    while (r - l != 1) {
+        int mid = (l + r) / 2;
+        if (v[mid] >= y) {
+            r = mid;
+        } else {
+            l = mid;
+        }
+    }
+    if (r < n && v[r] == y) {
+        cout << "YES\n";
+    } else {
+        cout << "NO\n";
+    }
+
+    // -::search for number not greather than x ===> num <=x (closest to the left)
+
+    int l = -1, r = n;
+    while (r - l != 1) {
+        int mid = (l + r) / 2;
+        if (v[mid] <= y) {
+            l = mid;
+        } else {
+            r = mid;
+        }
+    }
+    cout << l + 1 << "\n";
+
+    // -::search for number not less than x ===> num >=x (closest to the right)
+
+    int l = -1, r = n;
+    while (r - l != 1) {
+        int mid = (l + r) / 2;
+        if (v[mid] >= y) {
+            r = mid;
+        } else {
+            l = mid;
+        }
+    }
+    cout << r + 1 << "\n";
+
+    // -::search for range between l & r to get how many element between them
+
+    cin >> left >> right;
+    ll l = -1, r = n, lAns, rAns;
+
+    //search for left
+    while (r - l != 1) {
+        ll mid = (l + r) / 2;
+        if (v[mid] >= left) {
+            r = mid;
+        } else {
+            l = mid;
+        }
+    }
+    lAns = r;
+
+    //search for right
+    l = -1, r = n;
+    while (r - l != 1) {
+        ll mid = (l + r) / 2;
+        if (v[mid] <= right) {
+            l = mid;
+        } else {
+            r = mid;
+        }
+    }
+    rAns = l;
+
+    cout << rAns - lAns + 1 << "\n";
+
+    //-::two technique for search for answer:-
+
+    ll l = 0, r = 2e9 + 10;
+    while (l + 1 < r) {
+        ll mid = l + (r - l) / 2;
+        if (valid(mid)) {//as maximum
+            l = mid;
+        } else {
+            r = mid;
+        }
+    }
+    cout << l << "\n";
+
+    -- -- -- -- -- -- -- -- -- -- -- -- -- -
+            ll
+    l = 0, r = 2e9 + 10;
+    while (r - l != 1) {
+        ll mid = l + (r - l) / 2;
+        if (valid(mid)) {//as maximum
+            l = mid;
+        } else {
+            r = mid;
+        }
+    }
+    cout << l << "\n";
+    -- -- -- -- -- -- -- -- -- -- -- -- -- --
+}

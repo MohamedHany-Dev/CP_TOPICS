@@ -1,0 +1,45 @@
+problem link: https://codeforces.com/gym/101466/problem/C
+
+
+struct point{
+    int x, y, z;
+};
+point getVector(point a, point b) {
+    //AB = B - A vector
+    b.x -= a.x;
+    b.y -= a.y;
+    b.z -= a.z;
+    return b;
+}
+bool valid(point x, point y, point z) {
+    //using by matrix
+    point ab = getVector(x, y);
+    point ac = getVector(x, z);
+    if(1LL * ab.y * ac.z != 1LL * ab.z * ac.y)
+        return false;
+    if(1LL * ab.x * ac.z != 1LL * ab.z * ac.x)
+        return false;
+    if(1LL * ab.x * ac.y != 1LL * ab.y * ac.x)
+        return false;
+    return true;
+}
+void solve() {
+    int n; cin>>n;
+    vector<point> v(n);
+    for (int i = 0; i < n; ++i) {
+        cin >> v[i].x >> v[i].y >> v[i].z;
+    }
+    int ans = 0;
+    vector<bool> vis(n);
+    for(int i = 1; i < n; i++) {
+        if(vis[i])
+            continue;
+        ans++;
+        for (int j = i; j < n; ++j) {
+            if(valid(v[0], v[i], v[j])) {
+                vis[j] = 1;
+            }
+        }
+    }
+    cout<<ans;
+}

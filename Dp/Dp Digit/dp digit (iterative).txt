@@ -1,0 +1,103 @@
+problem: https://cses.fi/problemset/task/2220/
+----------------------------------------------
+
+/* ______ Defines _____ */
+#pragma GCC optimize("O3")
+#pragma GCC optimize("unroll-loops")
+
+#include <ext/pb_ds/assoc_container.hpp>
+#include <ext/pb_ds/tree_policy.hpp>
+
+using namespace __gnu_pbds;
+using namespace std;
+
+template<class T> using ordered_set = tree<T, null_type, less<T>, rb_tree_tag, tree_order_statistics_node_update>;
+template<class T> using ordered_multiset = tree<T, null_type, less_equal<T>, rb_tree_tag, tree_order_statistics_node_update>;
+
+#include <bits/stdc++.h>
+
+typedef long long ll;
+typedef long double ld;
+typedef unsigned long long ull;
+typedef long double ld;
+#define F first
+#define S second
+#define el '\n'
+#define PI 3.141592653590
+#define I00 0x3f3f3f3f
+#define L00 0x3f3f3f3f3f3f3f3f
+#define NL00 -0x3f3f3f3f3f3f3f3f
+#define yes cout<<"YES\n";return;
+#define no cout<<"NO\n";return;
+#define all(a)  a.begin(), a.end()
+#define popcount __builtin_popcount
+#define popcountll __builtin_popcountll
+#define Num_of_Digits(n) ((int)log10(n)+1)
+#define Lion_Heart ios_base::sync_with_stdio(0);cin.tie(0);cout.tie(0);
+
+void file() {
+#ifndef ONLINE_JUDGE
+    freopen("input.txt", "r", stdin);
+    freopen("output.txt", "w", stdout);
+#endif
+}
+
+int const N = 2e5 + 5, M = 2 * N + 9, SQRT = 1e6 + 10, mod = 1e9 + 7, oo = 1e9 + 10;
+
+//------------start solve-------------------
+ll burn(ll x, vector<ll> &dp) {
+    if (x < 1) {
+        return x == 0 ? 1 : 0;
+    }
+    ll res = 0;
+    string s = to_string(x);
+    int n = s.size();
+
+    //add the all result less than the given number (x)
+    for (int i = 0; i < n; ++i) {
+        res += dp[i];
+    }
+
+    int prev = 0;
+    for (int i = 0; i < n; ++i) {
+        int digit = s[i] - '0';
+        int rem = n - i - 1;
+        //remove number that equal to previous one.
+        int below = prev < digit ? digit - 1 : digit;
+        //get how many combination for the answer
+        res += (digit == 0 ? 0 : dp[rem] * below);
+        //we cann't continue so the two digits are the same
+        if (prev == digit) {
+            return res;
+        }
+        prev = digit;
+    }
+    return res + 1; //1 for number itself (x)
+}
+
+void solve() {
+    ll a, b;
+    cin >> a >> b;
+    vector<ll> dp(20);
+    dp[0] = 1;
+    for (int i = 1; i < 20; ++i) {
+        dp[i] = dp[i - 1] * 9;
+    }
+    cout << burn(b, dp) - burn(a - 1, dp) << el;
+}
+
+int main() {
+    file();
+    Lion_Heart
+    cout << fixed << setprecision(15);
+    int tt = 1;
+//    cin >> tt;
+    for (int i = 0; i < tt; ++i) {
+        solve();
+    }
+    return 0;
+}
+/**
+ you can ^_^ (•‿•)
+( إن الله وملائكته يصلون على النبي يا أيها الذين آمنوا صلوا عليه وسلموا تسليما )
+**/

@@ -1,0 +1,125 @@
+problem : https://vjudge.net/contest/626948#problem/G
+
+/* ______ Defines _____ */
+#pragma GCC optimize("O3")
+#pragma GCC optimize("unroll-loops")
+
+#include <ext/pb_ds/assoc_container.hpp>
+#include <ext/pb_ds/tree_policy.hpp>
+
+using namespace __gnu_pbds;
+using namespace std;
+
+template<class T> using ordered_set = tree<T, null_type, less<T>, rb_tree_tag, tree_order_statistics_node_update>;
+template<class T> using ordered_multiset = tree<T, null_type, less_equal<T>, rb_tree_tag, tree_order_statistics_node_update>;
+
+#include <bits/stdc++.h>
+
+typedef long long ll;
+typedef long double ld;
+typedef unsigned long long ull;
+typedef long double ld;
+#define F first
+#define S second
+#define el '\n'
+#define PI 3.141592653590
+#define I00 0x3f3f3f3f
+#define L00 0x3f3f3f3f3f3f3f3f
+#define NL00 -0x3f3f3f3f3f3f3f3f
+#define yes cout<<"YES\n";return;
+#define no cout<<"NO\n";return;
+#define all(a)  a.begin(), a.end()
+#define popcount __builtin_popcount
+#define popcountll __builtin_popcountll
+#define Num_of_Digits(n) ((int)log10(n)+1)
+#define Lion_Heart ios_base::sync_with_stdio(0);cin.tie(0);cout.tie(0);
+
+void file() {
+#ifndef ONLINE_JUDGE
+    freopen("input.txt", "r", stdin);
+    freopen("output.txt", "w", stdout);
+#endif
+}
+
+int const N = 1000 + 5, M = 2 * N + 9, SQRT = 1e6 + 10, mod = 1e9 + 7, oo = 1e9 + 10;
+
+//------------start solve-------------------
+int dp[N][N];
+string s;
+
+int rec(int l, int r) {
+    if (l > r) return 0;
+    if (l == r) return 1;
+
+    int &ret = dp[l][r];
+    if (~ret)
+        return ret;
+
+    int ch1 = rec(l + 1, r);
+    int ch2 = rec(l, r - 1);
+    int ch3 = 0;
+    if (s[l] == s[r]) {
+        ch3 = rec(l + 1, r - 1) + 2;
+    }
+    return ret = max({ch1, ch2, ch3});
+}
+
+string dp_build[N][N];
+int vis[N][N];
+
+string build(int l, int r) {
+    if (l > r)
+        return "";
+    if (l == r)
+        return s.substr(l, 1);
+
+    int ch1 = rec(l + 1, r);
+    int ch2 = rec(l, r - 1);
+    int ch3 = 0;
+    if (s[l] == s[r]) {
+        ch3 = rec(l + 1, r - 1) + 2;
+    }
+
+    int ans = rec(l, r);
+
+    if (vis[l][r])
+        return dp_build[l][r];
+
+    vis[l][r] = 1;
+
+    string mn = "{";
+    if (ans == ch1) {
+        mn = min(mn, build(l + 1, r));
+    }
+    if (ans == ch2) {
+        mn = min(mn, build(l, r - 1));
+    }
+    if (ans == ch3) {
+        mn = min(mn, s.substr(l, 1) + build(l + 1, r - 1) + s.substr(r, 1));
+    }
+    return dp_build[l][r] = mn;
+}
+
+void solve() {
+    while (cin >> s) {
+        memset(dp, -1, sizeof dp);
+        memset(vis, 0, sizeof vis);
+        cout << build(0, int(s.size()) - 1) << el;
+    }
+}
+
+int main() {
+    file();
+    Lion_Heart
+    cout << fixed << setprecision(15);
+    int tt = 1;
+//    cin >> tt;
+    for (int i = 0; i < tt; ++i) {
+        solve();
+    }
+    return 0;
+}
+/**
+ you can ^_^ (•‿•)
+( إن الله وملائكته يصلون على النبي يا أيها الذين آمنوا صلوا عليه وسلموا تسليما )
+**/

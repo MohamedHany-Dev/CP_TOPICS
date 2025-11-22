@@ -1,0 +1,132 @@
+/* ______ Defines _____ */
+#pragma GCC optimize("O3")
+#pragma GCC optimize("unroll-loops")
+
+#include <ext/pb_ds/assoc_container.hpp>
+#include <ext/pb_ds/tree_policy.hpp>
+
+#define ordered_set tree<pair<ll,ll>, null_type,less<pair<ll,ll>>, rb_tree_tag,tree_order_statistics_node_update>
+
+#include <bits/stdc++.h>
+
+using namespace __gnu_pbds;
+using namespace std;
+typedef long long ll;
+typedef long double ld;
+typedef unsigned long long ull;
+typedef long double ld;
+#define F first
+#define S second
+#define el '\n'
+#define PI 3.141592653590
+#define I00 0x3f3f3f3f
+#define L00 0x3f3f3f3f3f3f3f3f
+#define NL00 -0x3f3f3f3f3f3f3f3f
+#define yes cout<<"YES\n";return;
+#define no cout<<"NO\n";return;
+#define all(a)  a.begin(), a.end()
+#define popcount __builtin_popcount
+#define popcountll __builtin_popcountll
+#define Num_of_Digits(n) ((int)log10(n)+1)
+#define Lion_Heart ios_base::sync_with_stdio(0);cin.tie(0);cout.tie(0);
+
+void file() {
+#ifndef ONLINE_JUDGE
+    freopen("input.txt", "r", stdin);
+    freopen("output.txt", "w", stdout);
+#endif
+}
+
+int const N = 2e5 + 5, M = 1e6 + 9, SQRT = 1e6 + 10, mod = 1e9 + 7, oo = 1e9 + 10;
+
+//------------start solve-------------------
+int SQRTN;
+
+struct Query {
+    int l, r, q_idx, block_idx;
+
+    Query() {}
+
+    Query(int _l, int _r, int _q_idx) {
+        l = _l - 1, r = _r - 1, q_idx = _q_idx, block_idx = _l / SQRTN;
+    }
+
+    bool operator<(const Query &y) const {
+        if (block_idx != y.block_idx)
+            return block_idx < y.block_idx;
+        return r < y.r;
+    }
+};
+
+int n, m;
+int inp[N];
+ll q_ans[N];
+Query queries[N];
+ll res = 0;
+
+// You need to update following data structure
+// per problem (e.g. use mutliset)
+int freq[M];
+
+void add(int idx) {
+    res -= 1LL * freq[inp[idx]] * freq[inp[idx]] * inp[idx]; //remove old value
+    freq[inp[idx]]++;
+    res += 1LL * freq[inp[idx]] * freq[inp[idx]] * inp[idx];// add old + new value
+}
+
+void remove(int idx) {
+    res -= 1LL * freq[inp[idx]] * freq[inp[idx]] * inp[idx];//remove old value
+    freq[inp[idx]]--;
+    res += 1LL * freq[inp[idx]] * freq[inp[idx]] * inp[idx]; // add old + new value
+}
+
+void process() {
+    // don't change
+    sort(queries, queries + m);
+
+    int curL = 1, curR = 0; // tricky initialization and indexing
+    for (int i = 0; i < m; i++) {
+        while (curL < queries[i].l) remove(curL++);
+        while (curL > queries[i].l) add(--curL);
+        while (curR < queries[i].r) add(++curR);
+        while (curR > queries[i].r) remove(curR--);
+        q_ans[queries[i].q_idx] = res;
+    }
+}
+
+void solve() {
+    //1 second for 2e4
+    //complexity
+    //O((N+Q) * sqrt(N))
+    //used for offline queries without updates
+    cin >> n >> m;
+    SQRTN = sqrt(n);
+    for (int i = 0; i < n; ++i) {
+        cin >> inp[i];
+    }
+    for (int i = 0; i < m; ++i) {
+        int l, r;
+        cin >> l >> r;
+        queries[i] = Query(l, r, i);
+    }
+    process();
+    for (int i = 0; i < m; ++i) {
+        cout << q_ans[i] << el;
+    }
+}
+
+int main() {
+    file();
+    Lion_Heart
+    cout << fixed << setprecision(15);
+    int tt = 1;
+//    cin >> tt;
+    for (int i = 0; i < tt; ++i) {
+        solve();
+    }
+    return 0;
+}
+/**
+ you can ^_^ (•‿•)
+( إن الله وملائكته يصلون على النبي يا أيها الذين آمنوا صلوا عليه وسلموا تسليما )
+**/

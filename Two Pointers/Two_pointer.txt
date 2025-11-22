@@ -1,0 +1,81 @@
+-::if the sum of elements on this segment is at most s,
+ Your task is to find the longest good segment.
+
+void solve() {
+    ll n, s, sum=0, mx = 0;
+    cin>>n>>s;
+    vector<ll> v(n);
+    for(auto &x:v) cin>>x;
+    ll l=0,r=0;
+    while (l <= r && r < n){
+        sum += v[r];
+        while (sum > s){
+            sum -= v[l];
+            l++;
+        }
+        mx = max(mx,r-l+1);
+        r++;
+    }
+    cout<<mx;
+}
+--------------------------------------------------------
+-::the sum of elements on this segment is at most s,
+ Your task is to find the "number" of good segments:
+
+void solve() {
+    ll n, s, sum=0, mx = 0;
+    cin>>n>>s;
+    vector<ll> v(n);
+    for(auto &x:v) cin>>x;
+    ll l=0,r=0;
+    while (l <= r && r < n){
+        sum += v[r];
+        while (sum > s){
+            sum -= v[l];
+            l++;
+        }
+        mx += (r-l+1);
+        r++;
+    }
+    cout<<mx;
+}
+----------------------------------------------------------
+-::if the sum of elements on this segment is at least s,
+ Your task is to find the shortest good segment.
+
+void solve() {
+    ll n, s, sum=0, mn = 1e18;
+    cin>>n>>s;
+    vector<ll> v(n);
+    for(auto &x:v) cin>>x;
+    ll l=0,r=0;
+    while (l <= r && r < n){
+        sum += v[r];
+        while (sum-v[l] >= s){
+            sum -= v[l];
+            l++;
+        }
+        if(sum >= s) mn =  min(mn,r-l+1);
+        r++;
+    }
+    cout<<(mn==1e18?-1:mn);
+}
+-------------------------------------------------------------
+-:: if the sum of elements on this segment is at least s,
+ Your task is to find the "number" of good segments.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

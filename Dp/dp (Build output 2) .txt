@@ -1,0 +1,107 @@
+problem : https://codeforces.com/gym/102219/problem/E
+
+/* ______ Defines _____ */
+#pragma GCC optimize("O3")
+#pragma GCC optimize("unroll-loops")
+
+#include <ext/pb_ds/assoc_container.hpp>
+#include <ext/pb_ds/tree_policy.hpp>
+
+using namespace __gnu_pbds;
+#define ordered_set tree<pair<ll,ll>, null_type,less<pair<ll,ll>>, rb_tree_tag,tree_order_statistics_node_update>
+#define Time cerr << "Time Taken: " << (float)clock() / CLOCKS_PER_SEC << " Secs" << "\n";
+
+#include <bits/stdc++.h>
+
+#define Num_of_Digits(n) ((int)log10(n)+1)
+using namespace std;
+#define Lion_Heart ios_base::sync_with_stdio(0);cin.tie(0);cout.tie(0);
+double pi = 3.141592653590;
+typedef long long ll;
+typedef long double ld;
+typedef unsigned long long ull;
+typedef long double ld;
+#define yes cout<<"YES\n";return;
+#define no cout<<"NO\n";return;
+#define F first
+#define S second
+#define el '\n'
+#define INF 1e18
+#define PI 3.1415926535
+#define L00 0x3f3f3f3f3f3f3f3f
+#define I00 0x3f3f3f3f
+#define NL00 -0x3f3f3f3f3f3f3f3f
+#define popcount __builtin_popcount
+
+void file() {
+#ifndef ONLINE_JUDGE
+    freopen("input.txt", "r", stdin);
+    freopen("output.txt", "w", stdout);
+#endif
+}
+
+int const N = 1e5 + 5, M = 2 * N + 9, SQRT = 1e6 + 10, mod = 1e9 + 7, oo = 1e9 + 10;
+
+//------------start solve-------------------
+ll n, m, k, arr[100], dp[100][100];
+
+int sol(int i, int rem) {
+    if (i == n) {
+        return 0;
+    }
+    ll &ret = dp[i][rem];
+    if (~ret)
+        return dp[i][rem];
+    int take = 0;
+    if (arr[i] <= rem) {
+        take = sol(i + 1, rem - arr[i]) + arr[i];
+    }
+    int leave = sol(i + 1, rem);
+    return ret = max(leave, take);
+}
+
+void build(int i, int rem) {
+    if (i == n) {
+        return;
+    }
+    ll &ret = dp[i][rem];
+    if (arr[i] <= rem and ret == sol(i + 1, rem - arr[i]) + arr[i]) {
+        cout << arr[i] << " ";
+        build(i + 1, rem - arr[i]);
+        return;
+    }
+    if (ret == sol(i + 1, rem)) {
+        build(i + 1, rem);
+        return;
+    }
+}
+
+void solve() {
+    cin >> n;
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+    memset(dp, -1, sizeof dp);
+    int ans = sol(0, k);
+    build(0, k);
+    cout << ans << el;
+}
+
+int main() {
+    file();
+    Lion_Heart
+    cout << fixed << setprecision(15);
+    int tt = 1;
+//    cin >> tt;
+    while (true) {
+        cin >> k;
+        if (k == 0)
+            break;
+        solve();
+    }
+    return 0;
+}
+/**
+ you can ^_^ (•‿•)
+( إن الله وملائكته يصلون على النبي يا أيها الذين آمنوا صلوا عليه وسلموا تسليما )
+**/

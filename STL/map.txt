@@ -1,0 +1,33 @@
+void solve() {
+    map<int, string> m{{10, "ali"},
+                       {50, "baba"},
+                       {62, "moahmed"},
+                       {1,  "abdo"}};
+    m[120] = "me";
+    //override
+    m.at(10) = "sister";
+
+    auto itt = m.begin();
+    itt = m.insert(itt, {32, "fahmy"});
+    m.insert(itt, {352, "wael"});
+
+    /** create another map*/
+    map<int, string> m2;
+    //m2.swap(m);
+    m2.insert(m.begin(), m.find('1'));
+
+    /** to print map*/
+    /* map<int,string>::iterator it=m.begin();
+     for(;it!=m.end();it++)
+         cout<<it->first<<" - "<<it->second<<endl;*/
+
+
+    auto itra = m2.begin();
+    for (; itra != m2.end(); itra++)
+        cout << itra->first << " - " << itra->second << endl;
+    //check if exist or no.
+    m.count(50);
+
+    /*for(auto mm:m)
+        cout<<mm.first<<" - "<<mm.second<<endl;*/
+}

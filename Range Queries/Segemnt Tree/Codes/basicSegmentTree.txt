@@ -1,0 +1,68 @@
+struct segtree {
+    ll size;
+    vector<ll> sums;
+
+    void init(ll n) {
+        size = 1;
+        while (size < n) size *= 2;
+        sums.assign(2 * size, 0LL);
+    }
+
+    void set(ll i, ll v, ll x, ll lx, ll rx) {
+        if (rx - lx == 1) { //bottom tree
+            sums[x] = v;
+            return;
+        }
+        ll m = (lx + rx) / 2;
+        if (i < m) {
+            set(i, v, 2 * x + 1, lx, m);
+        } else {
+            set(i, v, 2 * x + 2, m, rx);
+        }
+        sums[x] = sums[2 * x + 1] + sums[2 * x + 2];
+    }
+
+    void set(ll i, ll v) {
+        set(i, v, 0, 0, size);
+    }
+
+    ll sum(ll l, ll r, ll x, ll lx, ll rx) {
+        if (lx >= r || l >= rx) return 0; // don't intersect
+        if (lx >= l && rx <= r) return sums[x]; // inside completly
+        // part intersect and part don't intersect
+        //so need to go deeper
+        ll m = (lx + rx) / 2;
+        ll s1 = sum(l, r, 2 * x + 1, lx, m);
+        ll s2 = sum(l, r, 2 * x + 2, m, rx);
+        return s1 + s2;
+    }
+
+    ll sum(ll l, ll r) {
+        return sum(l, r, 0, 0, size);
+    }
+};
+
+void solve() {
+    ll n, m;
+    cin >> n >> m;
+    segtree sg;
+    sg.init(n);
+    for (int i = 0; i < n; i++) {
+        ll v;
+        cin >> v;
+        sg.set(i, v);
+    }
+    while (m--) {
+        ll op;
+        cin >> op;
+        if (op == 1) {
+            ll i, v;
+            cin >> i >> v;
+            sg.set(i, v);
+        } else {
+            ll l, r;
+            cin >> l >> r;
+            cout << sg.sum(l, r) << "\n";
+        }
+    }
+}

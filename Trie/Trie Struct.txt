@@ -1,0 +1,64 @@
+struct Trie {
+    struct Node {
+        Node *child[10];
+        int prefix, end;
+
+        Node() {
+            memset(child, 0, sizeof child);
+            prefix = end = 0;
+        };
+    };
+
+    Node *root = new Node();
+    char const BASE = '0';
+
+    void insert(string &s) {
+        Node *current = root;
+        for (auto c: s) {
+            int idx = c - BASE;
+            if (current->child[idx] == 0) {
+                current->child[idx] = new Node();
+            }
+            current = current->child[idx];
+            current->prefix++;
+        }
+        current->end++;
+    }
+
+    bool find(string &s) {
+        Node *current = root;
+        for (auto c: s) {
+            int idx = c - BASE;
+            if (current->child[idx] == 0) {
+                return false;
+            }
+            current = current->child[idx];
+        }
+        return current->end;
+    }
+
+    int countPrefix(string &s) {
+        Node *current = root;
+        for (auto c: s) {
+            int idx = c - BASE;
+            if (current->child[idx] == 0) {
+                return 0;
+            }
+            current = current->child[idx];
+        }
+        return current->prefix;
+    }
+
+    int countWord(string &s) {
+        Node *current = root;
+        for (auto c: s) {
+            int idx = c - BASE;
+            if (current->child[idx] == 0) {
+                return 0;
+            }
+            current = current->child[idx];
+        }
+        return current->end;
+    }
+
+};

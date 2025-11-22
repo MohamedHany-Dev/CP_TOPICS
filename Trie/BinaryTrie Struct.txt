@@ -1,0 +1,54 @@
+struct BinaryTrie {
+    struct Node {
+        Node *child[2];
+        int freq[2] = {0};
+
+        Node() {
+            memset(child, 0, sizeof child);
+        };
+    };
+
+    Node *root = new Node();
+    char const BASE = '0';
+
+    void insert(int n) {
+        Node *current = root;
+        for (int i = 29; i >= 0; i--) {
+            bool idx = (n >> i) & 1;
+            if (current->child[idx] == 0) {
+                current->child[idx] = new Node();
+            }
+            current->freq[idx]++;
+            current = current->child[idx];
+        }
+    }
+
+    void remove(int n, int i, Node *current) {
+
+        if (i == -1) return;
+        bool idx = (n >> i) & 1;
+
+        remove(n, i - 1, current->child[idx]);
+
+        if (--current->freq[idx] == 0) {
+            delete current->child[idx];
+            current->child[idx] = 0;
+        }
+    }
+
+    int query(int n) {
+        Node *current = root;
+
+        int ret = 0;
+        for (int i = 29; i >= 0; i--) {
+            bool idx = (n >> i) & 1;
+            if (current->child[idx ^ 1] != 0) {
+                ret |= 1 << i;
+                current = current->child[idx ^ 1];
+            } else {
+                current = current->child[idx];
+            }
+        }
+        return ret;
+    }
+};

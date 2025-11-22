@@ -1,0 +1,12 @@
+Vectors => dynamic array & save space & hasn't carbadge value like array it has all values (0).
+
+what is difference between emplace and emplace_hint?
+emplace(654,"ali");
+emplace_hint(it,654,"ali");
+
+
+/////////////////////*2D arrays*/
+vector<int> V1[]        {{1,2,3}, {4,5,6}};
+vector<vector<int>> V2  {{1,2,3}, {4,5,6}};
+cout << V1[0].back() << endl;
+cout << V2[0].back() << endl;

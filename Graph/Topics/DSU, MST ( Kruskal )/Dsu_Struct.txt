@@ -1,0 +1,45 @@
+struct DSU {
+    vector<int> parent, sz, mn, mx;
+
+    DSU(int n) {
+        parent.resize(n);
+        sz.resize(n);
+        mn.resize(n);
+        mx.resize(n);
+        for (int i = 0; i < n; i++) {
+            parent[i] = i;
+            mn[i] = mx[i]  = i;
+            sz[i] = 1;
+        }
+    }
+
+    int FindParent(int i) {
+        if (parent[i] == i)
+            return i;
+        return parent[i] = FindParent(parent[i]);
+    }
+
+    bool IsSameSet(int x, int y) {
+        x = FindParent(x);
+        y = FindParent(y);
+        return (x == y);
+    }
+
+    void Connect(int x, int y) {
+        x = FindParent(x);
+        y = FindParent(y);
+        if (x == y)
+            return;
+        if (sz[x] < sz[y])
+            swap(x, y);
+        parent[y] = x;
+        sz[x] += sz[y];
+        mn[x] = min(mn[x], mn[y]);
+        mx[x] = max(mx[x], mx[y]);
+    }
+
+    int Getsize(int x) {
+        x = FindParent(x);
+        return sz[x];
+    }
+};

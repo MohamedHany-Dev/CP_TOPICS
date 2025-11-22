@@ -1,0 +1,33 @@
+void floydWarshall(vector<vector<long long>> &dist) {
+    int n = dist.size();
+    for (int k = 0; k < n; ++k) {
+        for (int i = 0; i < n; ++i) {
+            for (int j = 0; j < n; ++j) {
+                if (dist[i][k] < LLONG_MAX && dist[k][j] < LLONG_MAX)
+                    dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j]);
+            }
+        }
+    }
+}
+
+void solve() {
+    int n, m;
+    cin >> n >> m;
+    vector<vector<long long>> dist(n, vector<long long>(n, LLONG_MAX));
+    for (int i = 0; i < n; ++i) {
+        dist[i][i] = 0;
+    }
+    for (int i = 0; i < m; ++i) {
+        long long u, v, w;
+        cin >> u >> v >> w;
+        --u, --v;
+        dist[u][v] = dist[v][u] = w;
+    }
+    floydWarshall(dist);
+    for (int i = 0; i < dist.size(); i++) {
+        for (int j = 0; j < dist.size(); j++) {
+            cout << dist[i][j] << " ";
+        }
+        cout << el;
+    }
+}

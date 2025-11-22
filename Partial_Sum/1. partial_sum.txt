@@ -1,0 +1,13 @@
+void solve() {
+    int n, l, m, r, k;
+    cin >> n >> m;
+    while (m--) {
+        cin >> l >> r >> k;
+        arr[l] = k;
+        arr[r + 1] = -k;
+    }
+    for (int i = 1; i < n; i++)
+        arr[i] += arr[i - 1];
+    for (int i = 1; i < n; i++)
+        cout << arr[i] << " ";
+}

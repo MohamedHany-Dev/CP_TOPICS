@@ -1,0 +1,59 @@
+To ceil a division of integers (n / d) we rewrite it as ((n + d — 1) / d).
+link: https://codeforces.com/blog/entry/109514
+(a+b-1)/a == ceil(b/(a*1.0)).
+------------------------------------------------------------------------------
+sqrtl ==> for long long
+--------------------------shortest distance in circle-------------------------
+int diff = abs(x-y);
+cout<<(int)min(diff,8-diff)<<"\n";
+------------------------to check if number x divisible by y---------------------
+ref : https://www.geeksforgeeks.org/program-to-check-if-a-number-is-divisible-by-sum-of-its-digits/
+getSum of all digits & check with reminder ==> if(sumOfDigit(x) % y == 0)
+------------------------------------------------------------------------------
+ceil دايما بترفع الرقم فوق زياده واحده عافيه
+------------------------------------------------------------------------------
+int x;
+double k;
+x = (x*k) + 1e-9; ==> to plus .0000000001
+------------------------------------------------------------------------------
+!(-1) == ~ret
+------------------------------------------------------------------------------
+median in ==> even size: (sz/2) , (sz-1)/2
+median in ==> odd size: (sz/2)
+----------Print the k-th positive integer that is not divisible by n. --------
+problem:- https://codeforces.com/contest/1352/problem/C
+ll need = (k-1)/(n-1);
+cout<<(ll)need+k<<endl;
+-------------------------------------القانون العام-----------------------------
+comes from summation : (n*(n+1))/2
+ ll res=(-1+(sqrt(1+8*n)))/2;
+------------------------------------------------------------------------------
+How Many Points? problem:  https://vjudge.net/contest/488150#problem/G
+how many point the line can pass them.
+idea: (__gcd(abs(x2-x1),abs(y2-y1)) + 1)
+------------------------------------------------------------------------------
+note: (1ll<<X) means 2^X => it faster than power
+note: n<<=1; means 2*n
+note: n>>=1; means n/2
+------------------- Important Step in Ceil and Floor--------------------------
+(int) ceil(arr[i]/2.0)  ==>Cast it into (Int)
+------------------------------------Sum of 1 to N-----------------------------
+(n*(n+1))/2
+-----------------------------------Sum even of 1 to N-------------------------
+ sum_odd_even =  sum of all - sum of odd;
+---------------------------------Sum odd of 1 to  N---------------------------
+((n+1)/2) * ((n+1)/2)
+------------------------------------------------------------------------------
+ لما اعوز اختصر البسط والمقام استخدم gcd
+----------------How many number between l and r divisiable by k---------------
+ll n=(r/k)-((l-1)/k);
+--------------------to get the next number that divisable by k----------------
+ x=(l+k)-(l%k);
+------------------------------------------------------------------------------
+ceil(n/2.0) == (n+1)/2 
+------------------------------------------------------------------------------
+slope=(y1-y)/(x1-x*1.0);
+------if i have discount num and price after discount ,how can i get original price-------
+ original price = price/(1-discount with percentage)
+------------------------------------------------------------------------------
+ 

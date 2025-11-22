@@ -1,0 +1,39 @@
+int head[N], to[M], nxt[M], ne;
+bool vis[N];
+ 
+void init(){
+    memset(head, -1, sizeof head);
+    memset(vis, 0, sizeof vis);
+    ne = 0;
+}
+ 
+void addEdge(int f, int t){
+    to[ne] = t;
+    nxt[ne] = head[f];
+    head[f] = ne++;
+}
+ 
+void addBiEdge(int a, int b){
+    addEdge(a, b);
+    addEdge(b, a);
+}
+int bfs(int src){
+    int cnt = 0;
+    queue<int> q;
+    q.push(src);
+    vis[src] = 1;
+    while(q.size()){
+        int u = q.front();
+        q.pop();
+        cnt++;
+        /// ~e --> e != -1
+        for(int e = head[u]; ~e; e = nxt[e]){
+            int v = to[e];
+            if(!vis[v]){
+                q.push(v);
+                vis[v] = 1;
+            }
+        }
+    }
+    return cnt;
+}

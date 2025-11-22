@@ -1,0 +1,33 @@
+vector<int> computePrefix(string &pat) {
+    int n = pat.size();
+    vector<int> longestPrefix(n);
+    for (int i = 1, k = 0; i < n; ++i) {
+        while (k > 0 and pat[i] != pat[k])
+            k = longestPrefix[k - 1];
+
+        if (pat[i] == pat[k])
+            longestPrefix[i] = ++k;
+        else
+            longestPrefix[i] = k;
+    }
+    return longestPrefix;
+}
+
+vector<int> Kmp(string &s, string &pat) {
+    int n = s.size();
+    int m = pat.size();
+    vector<int> match;
+    vector<int> longestPrefix = computePrefix(pat);
+    for (int i = 0, k = 0; i < n; ++i) {
+        while (k > 0 and s[i] != pat[k])
+            k = longestPrefix[k - 1];
+
+        if (s[i] == pat[k]) ++k;
+
+        if (k == m) {
+            match.push_back(i - m + 1);
+            k = longestPrefix[k - 1];
+        }
+    }
+    return match;
+}

@@ -1,0 +1,58 @@
+#include <bits/stdc++.h>
+#define ll long long
+using namespace std;
+
+const int N = 1e3 + 4, M = N * N + 9, mod = 1e9 + 7, inf = 0x3f3f3f;
+
+int n, m;
+int adjMat[N][N], notVis[N], dist[N];
+
+int DijkstraV2(int src, int dest){
+    iota(notVis, notVis + n, 0);
+    int sz = n, nxt = notVis[src];
+    for(int i = 0; i < n; ++i)
+        dist[i] = INT_MAX;
+    dist[src] = 0;
+    do{
+        /// Best Candidate
+        int u = notVis[nxt];
+
+        /// Remove
+        notVis[nxt] = notVis[--sz];
+
+        /// Relaxation (Relax all notVis Nodes)
+        /// Calculate next best candidate
+        int nxt = -1, best = INT_MAX;
+        for(int i = 0; i < sz; ++i){
+            int v = notVis[i];
+            long long d = dist[u] + adjMat[u][v];
+            if(d < dist[v])
+                dist[v] = d;
+            if(dist[i] < best){
+                best = dist[i];
+                nxt = i;
+            }
+        }
+    }while(nxt != -1);
+
+    return dist[dest];
+}
+
+
+int main(){
+    /// Edges, Vertices
+    for(int i = 0 ; i < N; ++i)
+        for(int j = 0; j < N; ++j)
+            adjMat[i][j] = INT_MAX;
+
+    cin >> n >> m;
+    for(int i = 0; i < m; ++i){
+        int u, v, c;
+        cin >> u >> v >> c;
+        adjMat[u][v] = c;
+        adjMat[v][u] = c;
+    }
+    int src, dest;
+    cin >> src >> dest;
+    DijkstraV2(src, dest);
+}

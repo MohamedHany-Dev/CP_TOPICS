@@ -1,0 +1,56 @@
+vector<vector<int>> up, adj; // int up[N][20]
+vector<int> depth;
+int LOG;
+void dfs(int a, int parent){
+    for(auto b : adj[a]){
+        if(b == parent) continue;
+        depth[b] = depth[a] + 1;
+        up[b][0] = a;
+        for(int j = 1 ; j < LOG ; j++){
+            up[b][j] = up[up[b][j-1]][j-1];
+        }
+        dfs(b, a);
+    }
+}
+int get_lca(int a, int b){
+    if(depth[a] < depth[b])
+        swap(a, b);
+    int k = depth[a] - depth[b];
+    for(int j = LOG-1; j >= 0; j--){
+        if(k & (1 << j)){
+            a = up[a][j];
+        }
+    }
+    if(a == b) {
+        return a;
+    }
+    for(int j = LOG - 1; j >= 0 ; j--){
+        if(up[a][j] != up[b][j]){
+            a = up[a][j];
+            b = up[b][j];
+        }
+    }
+    return up[a][0];
+}
+void solve() {
+    int n, q;
+    cin>>n;
+    LOG = 0;
+    while ((1 << LOG) <= n) LOG++;
+    depth = vector<int> (n);
+    up = vector<vector<int>> (n, vector<int>(LOG));
+    adj = vector<vector<int>> (n);
+    for(int i = 0; i < n - 1; i++){
+        int a, b; cin>>a>>b;
+        adj[--a].push_back(--b);
+        adj[b].push_back(a);
+    }
+    dfs(0, -1);
+    cin>>q;
+    while(q--){
+        int a, b; cin>>a>>b;
+        a--, b--;
+        if(depth[a] < depth[b]) cout<<"NO"<<el;
+        else cout<<"YES "<<get_lca(a, b)+1<<el;
+    }
+}

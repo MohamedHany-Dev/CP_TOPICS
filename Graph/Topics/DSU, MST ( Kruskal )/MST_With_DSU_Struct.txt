@@ -1,0 +1,73 @@
+struct DSU {
+    vector<int> parent, sz;
+
+    DSU(int n) {
+        parent.resize(n);
+        sz.resize(n);
+        for (int i = 0; i < n; i++) {
+            parent[i] = i;
+            sz[i] = 1;
+        }
+    }
+
+    int FindParent(int i) {
+        if (parent[i] == i)
+            return i;
+        return parent[i] = FindParent(parent[i]);
+    }
+
+    bool IsSameSet(int x, int y) {
+        x = FindParent(x);
+        y = FindParent(y);
+        return (x == y);
+    }
+
+    void Connect(int x, int y) {
+        x = FindParent(x);
+        y = FindParent(y);
+        if (x == y)
+            return;
+        if (sz[x] < sz[y])
+            swap(x, y);
+        parent[y] = x;
+        sz[x] += sz[y];
+    }
+
+    int Getsize(int x) {
+        x = FindParent(x);
+        return sz[x];
+    }
+};
+struct edge{
+    int u, v, w;
+    edge(int w, int u, int v) {
+        this->u =u;
+        this->v =v;
+        this->w =w;
+    }
+    bool operator < (const edge& e) const {
+        return w < e.w;
+    }
+};
+void solve() {
+    int n, m; cin>>n>>m;
+    DSU dsu(n);
+    int w, u, v;
+    priority_queue<edge> pq;
+    for (int i = 0; i < m; ++i) {
+        cin>>u>>v>>w;
+        pq.push({-w, u, v});
+    }
+    ll ret = 0;
+    while (!pq.empty()) {
+        auto top = pq.top(); pq.pop();
+        u = top.u;
+        v = top.v;
+        w = -top.w;
+        if(dsu.FindParent(--u) != dsu.FindParent(--v)) {
+            dsu.Connect(u, v);
+            ret += w;
+        }
+    }
+    cout<<ret;
+}

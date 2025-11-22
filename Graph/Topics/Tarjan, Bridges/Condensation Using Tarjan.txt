@@ -1,0 +1,59 @@
+int timer = 1;
+vector<vector<int>> adj, comps;
+vector<int> low, dfn, inStack, compId;
+stack<int> stk;
+
+void tarjan(int node) {
+    low[node] = dfn[node] = timer++;
+    stk.push(node);
+    inStack[node] = true;
+
+    for (auto child: adj[node]) {
+        if (!dfn[child]) {
+            tarjan(child);
+            low[node] = min(low[node], low[child]);
+        } else if (inStack[child]) {
+            low[node] = min(low[node], dfn[child]);
+        }
+    }
+    // Get SCC
+    if (low[node] == dfn[node]) {
+        int x = -1, id = size(comps);
+        vector<int> comp;
+        while (x != node) {
+            x = stk.top();
+            stk.pop();
+            inStack[x] = false;
+            compId[x] = id;
+            comp.push_back(x);
+        }
+        comps.push_back(comp);
+    }
+}
+
+void solve() {
+    int n, m;
+    cin >> n >> m;
+    adj = vector<vector<int>>(n + 1);
+    low = dfn = inStack = compId = vector<int>(n + 1, 0);
+    vector<vector<int>> edges(m, vector<int>(2));
+    for (int i = 0; i < m; ++i) {
+        cin >> edges[i][0] >> edges[i][1];
+        adj[edges[i][0]].push_back(edges[i][1]);
+    }
+    for (int i = 1; i <= n; ++i) {
+        if (!dfn[i]) {
+            tarjan(i);
+        }
+    }
+    // condensation graph
+    int sz = size(comps);
+    vector<vector<int>> tree(sz);
+    for (int i = 0; i < m; ++i) {
+        int u = compId[edges[i][0]];
+        int v = compId[edges[i][1]];
+        if (u != v) {
+            tree[u].push_back(v);
+        }
+    }
+}

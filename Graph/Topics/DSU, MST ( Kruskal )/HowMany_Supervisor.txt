@@ -1,0 +1,53 @@
+struct DSU {
+    vector<int> parent, sz, rank;
+    vector<pair<int, int>> superior; ///subordinate, Boss
+    DSU(int n) {
+        parent.resize(n);
+        sz.resize(n);
+        superior.resize(n, {-1 ,0});
+        for (int i = 0; i < n; i++) {
+            parent[i] = i;
+            sz[i] = 1;
+        }
+    }
+
+    int FindParent(int i) {
+        if (parent[i] == i)
+            return i;
+        return parent[i] = FindParent(parent[i]);
+    }
+
+    bool IsSameSet(int x, int y) {
+        x = FindParent(x);
+        y = FindParent(y);
+        return (x == y);
+    }
+
+    void Connect(int x, int y) {
+        x = FindParent(x);
+        y = FindParent(y);
+        if (x == y)
+            return;
+        if (rank[x] < rank[y])
+            swap(x, y);
+        parent[y] = x;
+        if(rank[x] == rank[y])
+            rank[x]++;
+    }
+
+    int Getsize(int x) {
+        x = FindParent(x);
+        return sz[x];
+    }
+
+    void Make_y_boss_for_x(int x, int y) {
+        superior[x] = {y , 1};
+    }
+    pair<int, int> CountBosses(int x) {
+        if(superior[x].F == -1) return {x, 0}; ///base case
+        auto boss = CountBosses(superior[x].F);
+        superior[x].F  = boss.F;
+        superior[x].S += boss.S;
+        return superior[x];
+    }
+};

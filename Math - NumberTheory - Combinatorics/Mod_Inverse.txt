@@ -1,0 +1,30 @@
+ll eGCD(ll a , ll b , ll &x , ll &y){
+    if(a < 0){
+        ll r = eGCD(-a , b, x , y);
+        x *= -1;
+        return r;
+    }
+    if(b < 0){
+        ll r = eGCD(a , -b , x , y);
+        y *= -1;
+        return r;
+    }
+    if(b == 0){
+        x = 1;
+        y = 0;
+        return a;
+    }
+    ll g = eGCD(b , a%b , y , x);
+    y -= (a / b) * x;
+    return g;
+}
+ll modInverse(ll c, ll m){
+    //return c ^ -1 => Modular Inverse c (mod m)
+    ll x, y;
+    ll g = eGCD(c, m, x, y);
+    if(g != 1) return -1;
+    return (x + m) % m;
+}
+void solve() {
+    cout<<modInverse(5, 7);
+}

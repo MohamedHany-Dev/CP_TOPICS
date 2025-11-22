@@ -1,0 +1,56 @@
+ll M = 1000000007;
+int cnt=1;
+void solve(){
+    ll n,q,x,y,sum=0;
+    ll sumAllSxSx, sumAllSySy, sumAllTxTx, sumAllTyTy, sumAllSx, sumAllSy, sumAllTx, sumAllTy;
+    sumAllSxSx = sumAllSySy = sumAllTxTx = sumAllTyTy = sumAllSx = sumAllSy = sumAllTx = sumAllTy = 0;
+    cin>>n;
+    for(int i=0;i<n;i++){
+        cin>>x>>y;
+        sumAllTx = (sumAllTx + x) % M;
+        sumAllTxTx = ((sumAllTxTx) + (( x%M*x%M ) % M)) % M;
+        sumAllTy = (sumAllTy + y%M) % M;
+        sumAllTyTy = ((sumAllTyTy) + ((y%M*y%M) % M)) % M;
+    }
+    cin>>q;
+    ll sumAllSxTx = 0 ,sumAllSyTy = 0;
+    for(int i=0;i<q;i++){
+        cin>>x>>y;
+        sumAllSxSx = (sumAllSxSx + n*(x%M*x%M)%M - (2LL*x*sumAllTx)%M + sumAllTxTx%M )%M;
+        sumAllSySy = (sumAllSySy + n*(y%M*y%M)%M - (2LL*y*sumAllTy)%M + sumAllTyTy%M )%M;
+    }
+    ll ANS = (sumAllSxSx % M + sumAllSySy % M) + M;
+    ANS %= M;
+    cout<<"Case #"<<cnt<<": "<<ANS<<"\n";
+    cnt++;
+}
+int main()
+{
+    file();
+    Saytara
+    /** ______ IF YOU HAVE ANY BUG IN YOUR CODE,JUST ERASE IT _____ goooddd **/
+    cout<<fixed<<setprecision(15);
+    int tt=1;
+    cin>>tt;
+    while (tt--){
+        solve();
+    }
+    return 0;
+}
+/*
+t => 5
+t => 3
+s => x
+(x-3)*(x-3)+
+(x-5)*(x-5)
+
+(y-3)*(y-3)+
+(y-5)*(y-5)
+------------
+xx -6x + 9 +
+xx -10x +25 =
+2xx -16x +34
+xx => one tree
+--Nxx -2x*sum(tx) + sum(ttx) +
+--Nyy -2y*sum(ty) + sum(tty)
+ */

@@ -1,0 +1,28 @@
+int head[N], to[M], nxt[M], cost[M], ne, n, m;
+bool vis[N];
+void init(){
+    memset(head, -1, n * sizeof head[0]);
+    memset(vis, 0, n * sizeof vis[0]);
+    ne = 0;
+}
+void addEdge(int f, int t, int c){
+    to[ne] = t;
+    nxt[ne] = head[f];
+    cost[ne] = c;
+    head[f] = ne++;
+}
+void addBiEdge(int a, int b,int c){
+    addEdge(a, b, c);
+    addEdge(b, a, c);
+}
+ll dfs(int node){
+    vis[node] = 1;
+    ll ans = 0;
+    for(int e = head[node]; ~e ; e = nxt[e]){
+        int v = to[e];
+        int c = cost[e];
+        if(!vis[v])
+            ans = max(ans, dfs(v)+c);
+    }
+    return ans;
+}

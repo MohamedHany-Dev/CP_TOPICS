@@ -1,0 +1,38 @@
+const int base = 1e5 + 3; // choose prime number greater than nums[i]
+const int mod = 1e9 + 7;
+bool rolling_hash(vector<int>& v, int window_size) {
+    int n = v.size();
+    vector<int> power(n + 1, 1);
+    map<int, int> vis;
+    // Precompute the powers of the base modulo the mod
+    for (int i = 1; i <= n; i++) {
+        power[i] = (1LL * power[i - 1] * base) % mod;
+    }
+    // Compute the hash value of the first window
+    int current_hash = 0;
+    for (int i = 0; i < window_size; i++) {
+        current_hash = (1LL * current_hash * base + v[i]) % mod;
+    }
+
+    ++vis[current_hash];
+
+    // Compute the hash values of the rest of the substrings
+    for (int i = 1; i <= n - window_size; i++) {
+        // Remove the contribution of the first character in
+        // the window
+        current_hash = (current_hash -
+                        1LL * power[window_size - 1] * v[i - 1] % mod + mod) %
+                       mod;
+        // Shift the window by one character and add the new
+        // character to the hash
+        current_hash =
+            (1LL * current_hash * base + v[i + window_size - 1]) % mod;
+
+        ++vis[current_hash];
+    }
+    for (auto [key, value] : vis) {
+        if (value == 1)
+            return true; // Found a unique hash value
+    }
+    return false;
+}
